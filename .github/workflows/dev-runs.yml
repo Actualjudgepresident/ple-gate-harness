@@ -1,0 +1,74 @@
+name: Dev-set evaluation
+# Tests this harness with the official PLE evaluator, one dev task per runner.
+# Started by hand only. The dev tasks are gated, so logs show scores alone and results are uploaded encrypted.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "build: free test without keys; run: dev tasks; collect: merge finished runs", type: choice, options: [build, run, collect], default: build}
+      tasks: {description: "smoke, light, world, all, or task ids separated by commas", default: smoke}
+      arm: {description: "HARNESS_ARM", type: choice, options: [full, base, register, gate, audit], default: full}
+      model: {description: "Gemini API model", default: gemini-helium}
+      parallel: {description: "tasks at once", type: choice, options: ["1", "2", "4", "8"], default: "4"}
+      runs: {description: "collect: ids of the runs, separated by spaces", default: ""}
+permissions: {contents: read, actions: read}
+env:
+  ARM: ${{ inputs.arm }}
+  MODEL: ${{ inputs.model }}
+  JUDGE_MODEL: gemini-4-neon
+  TASK_MINUTES: "240"
+  KIT_COMMIT: 40357c967e22240509792623c54ffd4a61e044d3
+jobs:
+  build:
+    if: inputs.mode == 'build'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash devrun/ci.sh setup docker
+      - name: Control-flow tests with a scripted model
+        run: |
+          uv venv -q --python 3.12 "$RUNNER_TEMP/tests"
+          uv pip install -q --python "$RUNNER_TEMP/tests/bin/python" -r requirements.txt
+          "$RUNNER_TEMP/tests/bin/python" tests/test_stages.py
+      - name: Build the harness with the official kit
+        run: bash devrun/ci.sh build
+  plan:
+    if: inputs.mode == 'run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs: {tasks: "${{ steps.plan.outputs.tasks }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the keys, then list the tasks
+        id: plan
+        env: {TASKS: "${{ inputs.tasks }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}", RESULT_KEY: "${{ secrets.RESULT_KEY }}"}
+        run: bash devrun/ci.sh plan
+  task:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix: {task: "${{ fromJSON(needs.plan.outputs.tasks) }}"}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash devrun/ci.sh setup docker
+      - name: Run and grade the task
+        env: {TASK: "${{ matrix.task }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}", RESULT_KEY: "${{ secrets.RESULT_KEY }}"}
+        run: bash devrun/ci.sh run
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: "r-${{ inputs.arm }}-${{ inputs.model }}-${{ matrix.task }}", path: "${{ runner.temp }}/ple/result.enc", retention-days: 30, if-no-files-found: warn}
+  collect:
+    if: inputs.mode == 'collect'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash devrun/ci.sh setup
+      - name: Merge the runs into artifacts/
+        env: {RUN_IDS: "${{ inputs.runs }}", GH_TOKEN: "${{ github.token }}", RESULT_KEY: "${{ secrets.RESULT_KEY }}"}
+        run: bash devrun/ci.sh collect
+      - uses: actions/upload-artifact@v7
+        with: {name: collected, path: "${{ runner.temp }}/ple/result.enc", retention-days: 30}

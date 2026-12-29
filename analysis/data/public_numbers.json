@@ -1,0 +1,370 @@
+{
+ "pairs_total": 178,
+ "models_on_7": 25,
+ "cost_missing": 2,
+ "transfer_strong": {
+  "models": 16,
+  "r": 0.7547788347674579,
+  "dev_gain": 3.5232142857142863,
+  "test_gain": 2.0098214285714286,
+  "kept": 0.5704510897110998,
+  "kept_lo": 0.35353446969696956,
+  "kept_hi": 0.8072371849150003,
+  "sd_dev_run": 2.3380012831476376,
+  "spread_dev_median": 6.35,
+  "dev_minus_test": 3.3803571428571426
+ },
+ "transfer_top": {
+  "models": 9,
+  "r": 0.3398591774666708,
+  "dev_gain": 2.78730158730159,
+  "test_gain": 1.5761904761904773,
+  "kept": 0.5654897494305238,
+  "kept_lo": 0.30074416665122244,
+  "kept_hi": 0.9474073265309509,
+  "sd_dev_run": 2.2381965529246552,
+  "spread_dev_median": 5.000000000000004,
+  "dev_minus_test": 3.388888888888888
+ },
+ "transfer_all": {
+  "models": 25,
+  "r": 0.799709991299564,
+  "dev_gain": 2.984,
+  "test_gain": 1.8954285714285715,
+  "kept": 0.6351972424358484,
+  "kept_lo": 0.42117160970854023,
+  "kept_hi": 0.8308691195841509,
+  "sd_dev_run": 2.082800312765759,
+  "spread_dev_median": 4.700000000000001,
+  "dev_minus_test": 2.0434285714285716
+ },
+ "mde_1run": 6.480608922007252,
+ "mde_3run": 3.741581305633577,
+ "cost_dev": {
+  "n": 111,
+  "models": 16,
+  "pts_per_doubling": -1.1032583988320939,
+  "lo": -2.8449210522125137,
+  "hi": 1.0008620837743862,
+  "without_codex": -2.4159823375713763
+ },
+ "cost_test": {
+  "n": 111,
+  "models": 16,
+  "pts_per_doubling": -1.4351239429851894,
+  "lo": -3.206585768583153,
+  "hi": 0.43407322773442775,
+  "without_codex": -1.5991322114547937
+ },
+ "frontier_dev": [
+  [
+   "Llama 4 Maverick",
+   "opencode",
+   0.004,
+   0.0
+  ],
+  [
+   "Llama 4 Maverick",
+   "agy",
+   0.06,
+   0.001
+  ],
+  [
+   "Llama 4 Maverick",
+   "hermes",
+   0.061,
+   0.002
+  ],
+  [
+   "Llama 4 Maverick",
+   "claude-code",
+   0.084,
+   0.004
+  ],
+  [
+   "Llama 4 Maverick",
+   "pi",
+   0.09,
+   0.007
+  ],
+  [
+   "gpt-oss 120B",
+   "claude-code",
+   0.096,
+   0.042
+  ],
+  [
+   "gpt-oss 120B",
+   "pi",
+   0.13,
+   0.043
+  ],
+  [
+   "gpt-oss 120B",
+   "hermes",
+   0.17,
+   0.045
+  ],
+  [
+   "Gemma 4 26B",
+   "agy",
+   0.21,
+   0.052
+  ],
+  [
+   "Gemma 4 26B",
+   "openhands",
+   0.84,
+   0.053
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "opencode",
+   2.06,
+   0.261
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "pi",
+   2.24,
+   0.27
+  ],
+  [
+   "Gemini Helium",
+   "pi",
+   2.3,
+   0.481
+  ],
+  [
+   "Gemini Helium",
+   "agy",
+   2.58,
+   0.501
+  ],
+  [
+   "Gemini Helium",
+   "hermes",
+   2.73,
+   0.522
+  ],
+  [
+   "Gemini 4 Carbon",
+   "agy",
+   5.1,
+   0.538
+  ],
+  [
+   "Gemini 4 Neon",
+   "opencode",
+   7.18,
+   0.539
+  ],
+  [
+   "Gemini 4 Neon",
+   "claude-code",
+   7.94,
+   0.563
+  ],
+  [
+   "Gemini 4 Neon",
+   "agy",
+   8.84,
+   0.591
+  ],
+  [
+   "Gemini 4 Neon",
+   "hermes",
+   13.01,
+   0.599
+  ]
+ ],
+ "frontier_test": [
+  [
+   "Llama 4 Maverick",
+   "opencode",
+   0.004,
+   0.0
+  ],
+  [
+   "Llama 4 Maverick",
+   "agy",
+   0.06,
+   0.001
+  ],
+  [
+   "Llama 4 Maverick",
+   "claude-code",
+   0.063,
+   0.004
+  ],
+  [
+   "gpt-oss 120B",
+   "claude-code",
+   0.11,
+   0.042
+  ],
+  [
+   "gpt-oss 120B",
+   "openhands",
+   0.14,
+   0.046
+  ],
+  [
+   "Gemini 3.1 Pro",
+   "hermes",
+   2.09,
+   0.148
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "hermes",
+   2.39,
+   0.174
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "opencode",
+   2.45,
+   0.259
+  ],
+  [
+   "Gemini 3.8 Flash",
+   "agy",
+   2.6,
+   0.275
+  ],
+  [
+   "Gemini Helium",
+   "pi",
+   2.93,
+   0.444
+  ],
+  [
+   "Gemini Helium",
+   "hermes",
+   3.21,
+   0.467
+  ],
+  [
+   "Gemini Helium",
+   "opencode",
+   3.24,
+   0.484
+  ],
+  [
+   "Gemini 4 Neon",
+   "agy",
+   10.13,
+   0.507
+  ],
+  [
+   "Gemini 4 Neon",
+   "claude-code",
+   10.71,
+   0.519
+  ],
+  [
+   "Gemini 4 Neon",
+   "hermes",
+   18.13,
+   0.525
+  ]
+ ],
+ "eq1": {
+  "p": 0.91,
+  "G": 0.413,
+  "score": 0.48,
+  "implied_O": 0.46811945117029846,
+  "lost_total": 52.0,
+  "lost_soft": 3.5999999999999988,
+  "lost_gate": 16.48716707021791,
+  "lost_optimality": 13.180000000000005,
+  "lost_both": 18.732832929782088,
+  "per_constraint_25": 0.9652459810905198,
+  "need_for_90pct_25": 0.9957944475818009
+ },
+ "domain_mean_strong": {
+  "civil": {
+   "dev": 53.2,
+   "test": 51.7
+  },
+  "electrical": {
+   "dev": 49.0,
+   "test": 38.2
+  },
+  "mechanical": {
+   "dev": 32.9,
+   "test": 36.7
+  },
+  "overall": {
+   "dev": 43.7,
+   "test": 40.3
+  },
+  "structural": {
+   "dev": 29.4,
+   "test": 44.0
+  }
+ },
+ "sponsored_mean": {
+  "Claude Opus 5.5": {
+   "dev": 51.614285714285714,
+   "test": 47.32857142857143,
+   "cost_dev": 21.00714285714286
+  },
+  "GLM 5.2": {
+   "dev": 23.271428571428572,
+   "test": 23.857142857142858,
+   "cost_dev": 15.458333333333334
+  },
+  "Gemini 3.1 Pro": {
+   "dev": 12.914285714285715,
+   "test": 14.342857142857143,
+   "cost_dev": 3.9514285714285715
+  },
+  "Gemini 3.8 Flash": {
+   "dev": 25.71428571428572,
+   "test": 25.82857142857143,
+   "cost_dev": 2.632857142857143
+  },
+  "Gemini 4 Argon": {
+   "dev": 43.2,
+   "test": 37.48571428571429,
+   "cost_dev": 6.7128571428571435
+  },
+  "Gemini 4 Carbon": {
+   "dev": 47.52857142857144,
+   "test": 39.85714285714286,
+   "cost_dev": 14.127142857142857
+  },
+  "Gemini 4 Hydrogen": {
+   "dev": 45.98571428571429,
+   "test": 37.81428571428571,
+   "cost_dev": 8.82857142857143
+  },
+  "Gemini 4 Neon": {
+   "dev": 56.614285714285714,
+   "test": 49.34285714285714,
+   "cost_dev": 11.14
+  },
+  "Gemini Helium": {
+   "dev": 49.900000000000006,
+   "test": 46.31428571428572,
+   "cost_dev": 3.005714285714286
+  },
+  "Gemma 4 26B": {
+   "dev": 3.5571428571428574,
+   "test": 3.0714285714285716,
+   "cost_dev": 0.3785714285714285
+  },
+  "Llama 4 Maverick": {
+   "dev": 0.3,
+   "test": 0.2714285714285714,
+   "cost_dev": 0.08214285714285716
+  },
+  "gpt-oss 120B": {
+   "dev": 3.9857142857142853,
+   "test": 4.028571428571428,
+   "cost_dev": 0.151
+  }
+ }
+}
